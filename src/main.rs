@@ -1,4 +1,4 @@
-use serde_json::Value;
+use serde_json::{json, Value};
 use tokio::io::{self, AsyncBufReadExt, BufReader};
 
 #[tokio::main]
@@ -15,12 +15,24 @@ async fn main() {
 }
 
 async fn handle_request(request: Value) {
+    // Each response must match the original request ID
+    let id = request["id"].clone();
+
     match request["method"].as_str().unwrap_or_default() {
         "initialize" => {
-            // Logic for protocol handshake
+            // Prepare the protocol handshake response
+            let _response = json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {"name": "roma-mcp", "version": "0.1.0"}
+                }
+            });
         }
         "tools/list" => {
-            // Logic to list available tools
+            // Prepare the list of available tools for Claude
         }
         _ => {}
     }
