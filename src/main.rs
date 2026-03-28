@@ -33,6 +33,23 @@ async fn handle_request(request: Value) {
         }
         "tools/list" => {
             // Prepare the list of available tools for Claude
+            let _response = json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "tools": [
+                        {
+                            "name": "analyze_production_log",
+                            "description": "Reads local production-crash.log to find errors.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {},
+                                "required": []
+                            }
+                        }
+                    ]
+                }
+            });
         }
         _ => {}
     }
