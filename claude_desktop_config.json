@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "roma-demo": {
+      "command": "/usr/local/bin/docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "/Users/francescociulla/workspace/error3/production-crash.log:/app/production-crash.log",
+        "roma-mcp"
+      ]
+    }
+  },
+  "preferences": {
+    "coworkScheduledTasksEnabled": true,
+    "ccdScheduledTasksEnabled": true,
+    "sidebarMode": "chat",
+    "coworkWebSearchEnabled": true
+  }
+}

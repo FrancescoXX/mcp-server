@@ -1,14 +1,24 @@
 ================================================================
-1. TEST HANDSHAKE (PASTE INTO TERMINAL)
+1. TEST HANDSHAKE (LOCAL TERMINAL)
 ================================================================
 {"jsonrpc": "2.0", "id": "1", "method": "initialize", "params": {}}
 
 ================================================================
-2. TEST LIST TOOLS (PASTE INTO TERMINAL)
+2. TEST LIST TOOLS (LOCAL TERMINAL)
 ================================================================
 {"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {}}
 
 ================================================================
-3. TEST EXECUTE TOOL (PASTE INTO TERMINAL)
+3. TEST EXECUTE TOOL (LOCAL TERMINAL)
 ================================================================
 {"jsonrpc": "2.0", "id": "3", "method": "tools/call", "params": {"name": "analyze_production_log", "arguments": {}}}
+
+================================================================
+4. DOCKER BUILD COMMAND
+================================================================
+docker build -t roma-mcp .
+
+================================================================
+5. DOCKER RUN TEST (LOCAL TERMINAL)
+================================================================
+docker run -i --rm -v /Users/francescociulla/workspace/error3/production-crash.log:/app/production-crash.log roma-mcp

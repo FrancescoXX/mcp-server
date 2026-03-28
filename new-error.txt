@@ -1,0 +1,5 @@
+2026-03-28 10:15:02 INFO  [OrderService] Attempting to process Order #ORD-7721
+2026-03-28 10:15:05 WARN  [DBPool] Waiting for available connection... (Pool size: 20/20)
+2026-03-28 10:15:10 ERROR [Database] Transaction failed: Deadlock detected
+2026-03-28 10:15:10 DEBUG [Database] Process 1241 waiting for ShareLock on transaction 882; blocked by process 1245.
+2026-03-28 10:15:11 FATAL [OrderService] Rollback triggered for Order #ORD-7721. Data consistency at risk.
