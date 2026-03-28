@@ -1,4 +1,5 @@
 use serde_json::{json, Value};
+use std::fs; // Needed to read the log file from disk
 use std::io::Write;
 use tokio::io::{self, AsyncBufReadExt, BufReader};
 
@@ -21,7 +22,6 @@ async fn handle_request(request: Value) {
 
     match request["method"].as_str().unwrap_or_default() {
         "initialize" => {
-            // Send the protocol handshake response
             send_response(json!({
                 "jsonrpc": "2.0",
                 "id": id,
@@ -33,7 +33,6 @@ async fn handle_request(request: Value) {
             }));
         }
         "tools/list" => {
-            // Send the list of available tools
             send_response(json!({
                 "jsonrpc": "2.0",
                 "id": id,
@@ -52,12 +51,30 @@ async fn handle_request(request: Value) {
                 }
             }));
         }
+        "tools/call" => {
+            // Read the actual log file and handle errors gracefully
+            let log_content = fs::read_to_string("production-crash.log")
+                .unwrap_or_else(|_| "Error: production-crash.log not found.".to_string());
+
+            // Send the file content back to Claude in the required format
+            send_response(json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": log_content
+                        }
+                    ]
+                }
+            }));
+        }
         _ => {}
     }
 }
 
 fn send_response(response: Value) {
-    // Helper to send the JSON response back to Claude via stdout
     let mut stdout = std::io::stdout();
     let output = serde_json::to_string(&response).unwrap();
     writeln!(stdout, "{}", output).unwrap();
