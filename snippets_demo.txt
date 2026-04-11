@@ -19,6 +19,6 @@
 docker build -t roma-mcp .
 
 ================================================================
-5. DOCKER RUN TEST (LOCAL TERMINAL)
+5. DOCKER RUN TEST (LOCAL TERMINAL) - it might differ on your machine and depending on the architecture
 ================================================================
 docker run -i --rm -v /Users/francescociulla/workspace/error3/production-crash.log:/app/production-crash.log roma-mcp
